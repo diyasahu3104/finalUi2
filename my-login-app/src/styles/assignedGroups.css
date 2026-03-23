@@ -1,0 +1,112 @@
+.assigned-container {
+  padding: 40px;
+}
+
+/* Header */
+.assigned-header {
+  margin-bottom: 30px;
+}
+
+.assigned-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.assigned-header p {
+  color: #777;
+}
+
+/* Grid */
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Card */
+.group-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.group-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Top */
+.group-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.group-avatar {
+  width: 45px;
+  height: 45px;
+  background: #2c3e50;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* Project */
+.project-title {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Status */
+.group-middle {
+  margin: 15px 0;
+}
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Button */
+.group-actions button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #2c3e50;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.group-actions button:hover {
+  background: #1a252f;
+}
+
+/* Empty */
+.no-data {
+  text-align: center;
+  margin-top: 40px;
+  color: #777;
+}

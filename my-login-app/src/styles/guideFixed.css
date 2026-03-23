@@ -1,0 +1,728 @@
+/* Guide Dashboard - Complete Clean CSS */
+
+.dashboard-welcome-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 2rem;
+  margin-bottom: 1.75rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(125, 178, 227, 0.22), transparent 30%),
+    linear-gradient(135deg, rgba(44, 62, 80, 0.16), rgba(44, 62, 80, 0.05));
+  border: 1px solid rgba(121, 154, 186, 0.18);
+  box-shadow: 0 18px 36px rgba(22, 36, 52, 0.08);
+}
+
+.dashboard-welcome-hero::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 68%);
+  pointer-events: none;
+}
+
+.dashboard-welcome-copy,
+.dashboard-welcome-meta {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-welcome-copy {
+  max-width: 720px;
+}
+
+.dashboard-welcome-kicker {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dashboard-welcome-hero h2 {
+  margin: 0 0 0.75rem;
+  color: var(--text-primary);
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  line-height: 1.1;
+}
+
+.dashboard-welcome-hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.dashboard-welcome-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  min-width: 260px;
+}
+
+.welcome-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(129, 152, 176, 0.2);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+.welcome-chip i {
+  font-size: 1.05rem;
+  color: var(--accent-color);
+}
+
+.welcome-chip.strong {
+  background: rgba(44, 62, 80, 0.9);
+  color: white;
+}
+
+.welcome-chip.strong i {
+  color: white;
+}
+
+.welcome-chip.success {
+  background: rgba(40, 167, 69, 0.12);
+  color: #1c7c34;
+}
+
+.welcome-chip.success i {
+  color: #1c7c34;
+}
+
+.welcome-chip.muted {
+  background: rgba(108, 117, 125, 0.12);
+  color: #5d6770;
+}
+
+.welcome-chip.muted i {
+  color: #5d6770;
+}
+
+/* Sections Grid */
+.guide-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 1024px) {
+  .guide-sections-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Section Cards */
+.guide-section-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+:root[data-theme="light"] .guide-section-card {
+  background: #ffffff;
+}
+
+/* Section Title */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.section-title i {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+
+.section-title h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Activity List */
+.guide-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.guide-activity-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+:root[data-theme="light"] .guide-activity-item {
+  background: #f5f5f5;
+}
+
+.guide-activity-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: translateX(5px);
+}
+
+:root[data-theme="light"] .guide-activity-item:hover {
+  background: #e9ecef;
+}
+
+.activity-icon-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.activity-icon-circle i {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.activity-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-text h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.3rem 0;
+}
+
+.activity-text p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+}
+
+.time-badge {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+:root[data-theme="light"] .time-badge {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Teams List */
+.guide-teams-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.guide-team-card {
+  background: rgba(0, 0, 0, 0.03);
+  padding: 1.25rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+:root[data-theme="light"] .guide-team-card {
+  background: #f5f5f5;
+}
+
+.guide-team-card:hover {
+  border-color: var(--accent-color);
+  background: rgba(0, 0, 0, 0.04);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="light"] .guide-team-card:hover {
+  background: #e9ecef;
+}
+
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.team-header h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.team-badge {
+  background: var(--accent-color);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.team-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.75rem 0;
+}
+
+.team-avatars {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.1);
+}
+
+.avatar-more {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+}
+
+.team-progress-box {
+  margin-top: 0.75rem;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.progress-info span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.progress-info strong {
+  font-size: 1rem;
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent-color);
+  border-radius: 8px;
+  transition: width 0.5s ease;
+}
+
+.sidebar-profile-meta {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.guide-profile-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.guide-profile-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.guide-profile-header h2 {
+  margin: 0 0 0.35rem;
+  color: var(--text-primary);
+}
+
+.guide-profile-header p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.guide-profile-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.guide-profile-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 180px;
+  background:
+    radial-gradient(circle at top right, rgba(112, 167, 255, 0.24), transparent 38%),
+    linear-gradient(135deg, rgba(44, 62, 80, 0.16), rgba(59, 88, 116, 0.05));
+  pointer-events: none;
+}
+
+.guide-profile-hero-panel {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15));
+  border: 1px solid rgba(128, 154, 179, 0.22);
+  margin-bottom: 1.5rem;
+}
+
+.guide-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.guide-profile-avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2c3e50, #4d7396);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 4px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 16px 30px rgba(28, 46, 70, 0.18);
+}
+
+.guide-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guide-profile-kicker {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guide-profile-title h3 {
+  margin: 0 0 0.35rem;
+  color: var(--text-primary);
+  font-size: 1.9rem;
+}
+
+.guide-profile-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.guide-profile-role-row span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(44, 62, 80, 0.12);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.guide-session-badge.active {
+  background: rgba(46, 160, 67, 0.14);
+  color: #1d7a33;
+}
+
+.guide-session-badge.inactive {
+  background: rgba(177, 54, 54, 0.14);
+  color: #8f2e2e;
+}
+
+.guide-profile-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.guide-highlight-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(151, 173, 194, 0.28);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  backdrop-filter: blur(10px);
+}
+
+.guide-highlight-card label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.guide-highlight-card strong {
+  color: var(--text-primary);
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.guide-profile-content-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.25rem;
+}
+
+.guide-profile-section-card {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 20px;
+  padding: 1.35rem;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.guide-profile-section-card.accent-card {
+  background: linear-gradient(180deg, rgba(44, 62, 80, 0.08), rgba(44, 62, 80, 0.03));
+}
+
+.guide-profile-section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.guide-profile-section-head i {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(44, 62, 80, 0.12);
+  color: var(--accent-color);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.guide-profile-section-head h4 {
+  margin: 0 0 0.2rem;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.guide-profile-section-head p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.guide-profile-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.guide-profile-item {
+  background: rgba(255, 255, 255, 0.68);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.guide-profile-item label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guide-profile-item p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.guide-profile-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.guide-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.guide-summary-row:last-child {
+  border-bottom: none;
+}
+
+.guide-summary-row span {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.guide-summary-row strong {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-welcome-hero {
+    flex-direction: column;
+    padding: 1.4rem;
+  }
+
+  .dashboard-welcome-meta {
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  .guide-profile-header {
+    flex-direction: column;
+  }
+
+  .guide-profile-card {
+    padding: 1.25rem;
+  }
+
+  .guide-profile-hero-panel {
+    padding: 1.1rem;
+  }
+
+  .guide-profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .guide-profile-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-summary-row {
+    flex-direction: column;
+  }
+
+  .guide-summary-row strong {
+    text-align: left;
+  }
+
+  .guide-section-card {
+    padding: 1.25rem;
+  }
+
+  .guide-activity-item {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .activity-icon-circle {
+    width: 45px;
+    height: 45px;
+  }
+
+  .team-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
